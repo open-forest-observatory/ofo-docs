@@ -38,9 +38,9 @@ Follow these steps to create and configure a new instance:
 
 1. Go to [Exosphere](https://jetstream2.exosphere.app/exosphere/) and select our project/allocation (BIO220124).
 2. Click **Create** -> **Instance** in the top right.
-3. Click the **By Image** tab, search for `ofo-dev`, find the newest image (should be at the bottom), and click *Create Instance*. Do not use images with `g3xl` in the name unless you will need a `g3.xl` flavor. This image only works on that flavor (and is required for it).
+3. Click the **By Image** tab, search for `ofo-dev`, find the newest image (should be at the bottom), and click *Create Instance*.
 4. For **Name**, enter a name that's descriptive to you and starts with your name. For example, `derek-01`.
-5. For **Flavor**, select **m3.small** to start, unless you know you will need more compute immediately. You can resize later when you need more compute. Exception: If you will need a g3.xl (unlikely for new OFO members), you may need to create it now, because the GPU drivers are different for this specific flavor (though JS2 may have resolved this).
+5. For **Flavor**, select **m3.small** to start, unless you know you will need more compute immediately. You can resize later when you need more compute.
 6. For **Choose a root disk size**, leave as default, as this selection actually does not affect the instance creation, which uses the image's disk size.
 7. For **Enable web desktop**, select **Yes**, unless you know you will not need it (unlikely for new OFO members).
 8. For **Choose an SSH public key**, select the key you added in the previous section.
@@ -63,7 +63,7 @@ To access a graphical remote desktop in a browser tab, navigate to that instance
 
 ### Shelving and unshelving
 
-It is **very important** that you shelve your instances when not using them, especially the larger instances. 
+It is important that you shelve your instances when not using them, especially the larger instances. As an exception, if you are concerned that shelving a GPU instance will cause you to lose access to it because GPU resources may become exhausted, you may leave it unshelved.
 
 The easiest way to shelve and unshelve is via the instance's page in [Exosphere](https://jetstream2.exosphere.app/exosphere/):
 
@@ -187,7 +187,7 @@ To use `screen`, in a SSH session, type `screen` and hit enter at the prompt. No
 
 Instances support a remote desktop that you access via a browser tab. To access it, navigate to the instance's page in CACAO and then click the Web Desktop icon. (If it does not load properly, try first opening a "Web Shell" from CACAO and closing it, and/or waiting 1 minute after unshelving.) Most software can be started via the "Activities" menu, which you can access with the Activities button in the top right (and then searching for the software name) or via the "9 dots" button in the bottom panel. Note that as configured, the bottom panel gets hidden when software windows overlap it, in which case you have to use the "Activities" button.
 
-**Web browser:** Firefox browser comes preinstalled as part of the JS2 featured image.
+**Web browser:** Firefox browser comes preinstalled as part of the JS2 featured image. Sometimes it becomes uninstalled, but you can reinstall it from a terminal using `sudo apt install firefox`.
 
 ## Metashape
 
@@ -225,7 +225,7 @@ If you must use the VM's command line (outside VS Code) or RStudio's git functio
 
 Sometimes the easiest way to access files is via the Firefox browser in the VM's remote desktop, but often you will need to enter passwords to log in to websites. Don't use the Firefox's built-in password store; use a password manager extension such as [Bitwarden](https://bitwarden.com/). The password manager will store your passwords securely in the cloud (encrypted with a master password) and allow you to log in to websites without typing your password. The password manager will not store your passwords on the VM, so they will not be accessible to others in our project.
 
-### Other credentials
+<!-- ### Other credentials
 
 If you must store other credentials on the VM, you should use a private encrypted folder. See the [private encrypted folder](#private-encrypted-folder) section below. Let Derek know what other use cases you have for storing credentials on the VM, and he can help you set up a secure solution, such as better integration with the private encrypted folder described below.
 
@@ -242,4 +242,4 @@ When your private folder is decrypted, you will see all the files in it. When it
 
 Part of the configuration around the private folder (which is handled automatically -- for git credentials only -- by the setup script referenced below) involves putting your credentials file in the ~/Private folder and symlinking to it from the place where the credentials file is expected. For git credentials, the file `~/.git-credentials` is moved to `~/Private/.git-credentials` and a symlink to this location is placed in the original location. This way, the git credential helper will read the credentials from the symlinked file, which is decrypted when you run `dec` and encrypted when you run `enc`. When the private folder is encrypted, the symlinked file will be empty and the git credential helper will not be able to read any credentials.
 
-To set up this folder, run the following command in a terminal on the VM: `/opt/setup-private-folder.sh` and provide a password at the prompt.
+To set up this folder, run the following command in a terminal on the VM: `/opt/setup-private-folder.sh` and provide a password at the prompt. -->
