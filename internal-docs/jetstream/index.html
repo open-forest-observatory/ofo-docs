@@ -16,7 +16,7 @@
       
       
       <link rel="icon" href="../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1791,28 +1791,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#other-credentials" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Other credentials
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#private-encrypted-folder" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Private encrypted folder
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2238,28 +2216,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#other-credentials" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Other credentials
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#private-encrypted-folder" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Private encrypted folder
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2325,9 +2281,9 @@
 <ol>
 <li>Go to <a href="https://jetstream2.exosphere.app/exosphere/">Exosphere</a> and select our project/allocation (BIO220124).</li>
 <li>Click <strong>Create</strong> -&gt; <strong>Instance</strong> in the top right.</li>
-<li>Click the <strong>By Image</strong> tab, search for <code>ofo-dev</code>, find the newest image (should be at the bottom), and click <em>Create Instance</em>. Do not use images with <code>g3xl</code> in the name unless you will need a <code>g3.xl</code> flavor. This image only works on that flavor (and is required for it).</li>
+<li>Click the <strong>By Image</strong> tab, search for <code>ofo-dev</code>, find the newest image (should be at the bottom), and click <em>Create Instance</em>.</li>
 <li>For <strong>Name</strong>, enter a name that's descriptive to you and starts with your name. For example, <code>derek-01</code>.</li>
-<li>For <strong>Flavor</strong>, select <strong>m3.small</strong> to start, unless you know you will need more compute immediately. You can resize later when you need more compute. Exception: If you will need a g3.xl (unlikely for new OFO members), you may need to create it now, because the GPU drivers are different for this specific flavor (though JS2 may have resolved this).</li>
+<li>For <strong>Flavor</strong>, select <strong>m3.small</strong> to start, unless you know you will need more compute immediately. You can resize later when you need more compute.</li>
 <li>For <strong>Choose a root disk size</strong>, leave as default, as this selection actually does not affect the instance creation, which uses the image's disk size.</li>
 <li>For <strong>Enable web desktop</strong>, select <strong>Yes</strong>, unless you know you will not need it (unlikely for new OFO members).</li>
 <li>For <strong>Choose an SSH public key</strong>, select the key you added in the previous section.</li>
@@ -2343,7 +2299,7 @@ the IP address and hostname of your instance on the instance's page in
 <h3 id="remote-desktop-access">Remote desktop access<a class="headerlink" href="#remote-desktop-access" title="Permanent link">¶</a></h3>
 <p>To access a graphical remote desktop in a browser tab, navigate to that instance's page in <a href="https://jetstream2.exosphere.app/exosphere/">Exosphere</a> and click the <strong>Web Desktop</strong> button.</p>
 <h3 id="shelving-and-unshelving">Shelving and unshelving<a class="headerlink" href="#shelving-and-unshelving" title="Permanent link">¶</a></h3>
-<p>It is <strong>very important</strong> that you shelve your instances when not using them, especially the larger instances. </p>
+<p>It is important that you shelve your instances when not using them, especially the larger instances. As an exception, if you are concerned that shelving a GPU instance will cause you to lose access to it because GPU resources may become exhausted, you may leave it unshelved.</p>
 <p>The easiest way to shelve and unshelve is via the instance's page in <a href="https://jetstream2.exosphere.app/exosphere/">Exosphere</a>:</p>
 <ol>
 <li>Go to our project/allocation (BIO220124)</li>
@@ -2429,7 +2385,7 @@ secure connection even though it's not signed.</p>
 <p>To use <code>screen</code>, in a SSH session, type <code>screen</code> and hit enter at the prompt. Now you can run commands like usual, except that if you are disconnected (e.g. you close your terminal window), they continue running. You can reconnect by starting another SSH session and typing <code>screen -dr</code>. You can also run multiple processes ("windows") within one SSH session via <code>screen</code>. To start a new one, type <code>Control-A C</code>. To toggle between that one and the original, type <code>Control-A Control-A</code>. If you create more than two, select from them by typing <code>Control-A Shift-"</code>. To close one, make it active (by selecting it from the menu that appears after typing <code>Control-A Shift-"</code>) and then type <code>Control-A K</code>.</p>
 <h3 id="use-gui-software-via-remote-desktop">Use GUI software via remote desktop<a class="headerlink" href="#use-gui-software-via-remote-desktop" title="Permanent link">¶</a></h3>
 <p>Instances support a remote desktop that you access via a browser tab. To access it, navigate to the instance's page in CACAO and then click the Web Desktop icon. (If it does not load properly, try first opening a "Web Shell" from CACAO and closing it, and/or waiting 1 minute after unshelving.) Most software can be started via the "Activities" menu, which you can access with the Activities button in the top right (and then searching for the software name) or via the "9 dots" button in the bottom panel. Note that as configured, the bottom panel gets hidden when software windows overlap it, in which case you have to use the "Activities" button.</p>
-<p><strong>Web browser:</strong> Firefox browser comes preinstalled as part of the JS2 featured image.</p>
+<p><strong>Web browser:</strong> Firefox browser comes preinstalled as part of the JS2 featured image. Sometimes it becomes uninstalled, but you can reinstall it from a terminal using <code>sudo apt install firefox</code>.</p>
 <h2 id="metashape">Metashape<a class="headerlink" href="#metashape" title="Permanent link">¶</a></h2>
 <p>The Metashape GUI is installed on the OFO dev image.</p>
 <p>The Metashape python module is also installed, specifically in the conda environment <code>meta</code>. For running Metashape and the <code>automate-metashape</code> repo code from the command line, switch to the environment using <code>conda activate meta</code>. We aim to keep the <code>meta</code> environment updated with the current version of Metashape.</p>
@@ -2449,18 +2405,24 @@ all of David's envs), you need to add it to your user's conda config by running 
 <p>If you must use the VM's command line (outside VS Code) or RStudio's git functionality, you must set up a private encrypted folder to store your git credentials so they cannot be accessed by others on our project. Please see the <a href="#private-encrypted-folder">private encrypted folder</a> section below.</p>
 <h3 id="browser-logins">Browser logins<a class="headerlink" href="#browser-logins" title="Permanent link">¶</a></h3>
 <p>Sometimes the easiest way to access files is via the Firefox browser in the VM's remote desktop, but often you will need to enter passwords to log in to websites. Don't use the Firefox's built-in password store; use a password manager extension such as <a href="https://bitwarden.com/">Bitwarden</a>. The password manager will store your passwords securely in the cloud (encrypted with a master password) and allow you to log in to websites without typing your password. The password manager will not store your passwords on the VM, so they will not be accessible to others in our project.</p>
-<h3 id="other-credentials">Other credentials<a class="headerlink" href="#other-credentials" title="Permanent link">¶</a></h3>
-<p>If you must store other credentials on the VM, you should use a private encrypted folder. See the <a href="#private-encrypted-folder">private encrypted folder</a> section below. Let Derek know what other use cases you have for storing credentials on the VM, and he can help you set up a secure solution, such as better integration with the private encrypted folder described below.</p>
-<h3 id="private-encrypted-folder">Private encrypted folder<a class="headerlink" href="#private-encrypted-folder" title="Permanent link">¶</a></h3>
-<p>There is a shell script automatically loaded onto the OFO dev image that will create a private encrypted folder for you. This folder will be mounted at ~/Private and will be encrypted with a passphrase that only you know. You can store your credentials in this folder, decrypt them when needed, and they will only be accessible to your current login session.</p>
-<p>After set up, there are a few ways to decrypt your private folder:</p>
-<ul>
-<li>When you open the web desktop, after about a minute, you will get a prompt box with a button "Run this action now". Click the button and enter your passphrase.</li>
-<li>When connected to a terminal (SSH or web shell), you can run the command <code>dec</code> (which is an alias for the <code>ecryptfs-mount-private</code>) and enter your passphrase.</li>
-</ul>
-<p>When your private folder is decrypted, you will see all the files in it. When it is decrypted, it will just show a readme.txt file explaining that it is a private folder and how to decrypt it. When you are done with the files in the folder, you can run the command <code>enc</code> (which is an alias for <code>ecryptfs-umount-private</code>) to re-encrypt the folder, or simply log out or close your SSH session or web shell and it will be automatically re-encrypted.</p>
-<p>Part of the configuration around the private folder (which is handled automatically -- for git credentials only -- by the setup script referenced below) involves putting your credentials file in the ~/Private folder and symlinking to it from the place where the credentials file is expected. For git credentials, the file <code>~/.git-credentials</code> is moved to <code>~/Private/.git-credentials</code> and a symlink to this location is placed in the original location. This way, the git credential helper will read the credentials from the symlinked file, which is decrypted when you run <code>dec</code> and encrypted when you run <code>enc</code>. When the private folder is encrypted, the symlinked file will be empty and the git credential helper will not be able to read any credentials.</p>
-<p>To set up this folder, run the following command in a terminal on the VM: <code>/opt/setup-private-folder.sh</code> and provide a password at the prompt.</p>
+<!-- ### Other credentials
+
+If you must store other credentials on the VM, you should use a private encrypted folder. See the [private encrypted folder](#private-encrypted-folder) section below. Let Derek know what other use cases you have for storing credentials on the VM, and he can help you set up a secure solution, such as better integration with the private encrypted folder described below.
+
+### Private encrypted folder
+
+There is a shell script automatically loaded onto the OFO dev image that will create a private encrypted folder for you. This folder will be mounted at ~/Private and will be encrypted with a passphrase that only you know. You can store your credentials in this folder, decrypt them when needed, and they will only be accessible to your current login session.
+
+After set up, there are a few ways to decrypt your private folder:
+
+- When you open the web desktop, after about a minute, you will get a prompt box with a button "Run this action now". Click the button and enter your passphrase.
+- When connected to a terminal (SSH or web shell), you can run the command `dec` (which is an alias for the `ecryptfs-mount-private`) and enter your passphrase.
+
+When your private folder is decrypted, you will see all the files in it. When it is decrypted, it will just show a readme.txt file explaining that it is a private folder and how to decrypt it. When you are done with the files in the folder, you can run the command `enc` (which is an alias for `ecryptfs-umount-private`) to re-encrypt the folder, or simply log out or close your SSH session or web shell and it will be automatically re-encrypted.
+
+Part of the configuration around the private folder (which is handled automatically -- for git credentials only -- by the setup script referenced below) involves putting your credentials file in the ~/Private folder and symlinking to it from the place where the credentials file is expected. For git credentials, the file `~/.git-credentials` is moved to `~/Private/.git-credentials` and a symlink to this location is placed in the original location. This way, the git credential helper will read the credentials from the symlinked file, which is decrypted when you run `dec` and encrypted when you run `enc`. When the private folder is encrypted, the symlinked file will be empty and the git credential helper will not be able to read any credentials.
+
+To set up this folder, run the following command in a terminal on the VM: `/opt/setup-private-folder.sh` and provide a password at the prompt. -->
 
 
 
@@ -2483,7 +2445,7 @@ all of David's envs), you need to add it to your user's conda config by running 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 27, 2025 23:55:44 UTC">June 27, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 00:02:31 UTC">December 17, 2026</span>
   </span>
 
     
@@ -2586,7 +2548,7 @@ all of David's envs), you need to add it to your user's conda config by running 
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.instant", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/mkdocs_pagetree_plugin.js"></script>
       
