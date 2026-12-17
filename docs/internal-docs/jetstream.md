@@ -81,6 +81,8 @@ Resizing is super useful to enable you do do simple tasks like coding and low-co
 
 Resize the instance via the instance's [Exosphere](https://jetstream2.exosphere.app/) page, using the Actions menu on the top right of the instance page.
 
+Note that as of mid-2026, GPU instances, especially `g3.xl`, are very scarce on JS2. It is often the case that no `g3.xl` resources are available, in which case it will be impossible to create or resize to a `g3.xl`. Usually, there are smaller instances such as `g3.medium` and `g3.large` available, and they are often sufficient for most photogrammetry and computer vision tasks.
+
 ### More details
 
 More details on instance access and management can be found in the [Jetstream2 documentation](https://docs.jetstream-cloud.org/), including:
